@@ -1,64 +1,99 @@
-name: Automatic Production Release & NPM Publish
+name: Release
 
 on:
   push:
     tags:
       - "v*"
 
-jobs:
-  publish:
-    name: Production Release Setup
-    runs-on: ubuntu-latest
+permissions:
+  contents: read
 
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  native:
+    name: libfvalnum (${{ matrix.asset }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, file: libfvalnum.so, asset: libfvalnum-linux-x86_64.so }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, file: libfvalnum.so, asset: libfvalnum-linux-aarch64.so }
+          - { os: macos-latest, target: x86_64-apple-darwin, file: libfvalnum.dylib, asset: libfvalnum-macos-x86_64.dylib }
+          - { os: macos-latest, target: aarch64-apple-darwin, file: libfvalnum.dylib, asset: libfvalnum-macos-aarch64.dylib }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, file: fvalnum.dll, asset: fvalnum-windows-x86_64.dll }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust stable
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update --target ${{ matrix.target }}
+          rustup default stable
+      - run: cargo test --workspace
+      - run: cargo build --release -p fvalnum-ffi --target ${{ matrix.target }}
+      - shell: bash
+        run: |
+          mkdir -p out
+          cp "target/${{ matrix.target }}/release/${{ matrix.file }}" "out/${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.asset }}
+          path: out/${{ matrix.asset }}
+
+  wasm:
+    name: fvalnum.wasm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust stable
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update --target wasm32-unknown-unknown
+          rustup default stable
+      - run: cargo build --profile wasm -p fvalnum-wasm --target wasm32-unknown-unknown
+      - run: |
+          mkdir -p out
+          cp target/wasm32-unknown-unknown/wasm/fvalnum_wasm.wasm out/fvalnum.wasm
+      - uses: actions/upload-artifact@v5
+        with:
+          name: fvalnum.wasm
+          path: out/fvalnum.wasm
+
+  release:
+    name: GitHub release
+    needs: [native, wasm]
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-      id-token: write
-
     steps:
-      - name: Checkout source code
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           # Full history and tags are needed to compare
           # this release with the previous one.
           fetch-depth: 0
 
-      - name: Setup Node.js Environment
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          registry-url: "https://registry.npmjs.org"
-
-      - name: Check that the tag matches package.json
+      - name: Check that the tag matches Cargo.toml
         run: |
           TAG_VERSION="${GITHUB_REF_NAME#v}"
-          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
-
-          if [ "$TAG_VERSION" != "$PACKAGE_VERSION" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${PACKAGE_VERSION}."
+          CRATE_VERSION="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)"
+          if [ "$TAG_VERSION" != "$CRATE_VERSION" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match Cargo.toml version ${CRATE_VERSION}."
             exit 1
           fi
 
-      - name: Install full workspace dependencies
-        run: npm ci
+      - uses: actions/download-artifact@v5
+        with:
+          path: release-artifacts
+          merge-multiple: true
 
-      - name: Strict verification of test suite
-        run: npx vitest run
-
-      - name: Build production artifact
-        run: npm run build
-
-      - name: Create production distribution artifact
-        id: package_artifact
+      - name: Add the header, fixtures and checksums
         run: |
-          TAG_VERSION=${GITHUB_REF#refs/tags/}
-          echo "Detected version: $TAG_VERSION"
-
-          mkdir -p release-artifacts
-
-          ZIP_NAME="valinum-${TAG_VERSION}-dist.zip"
-          zip -r "release-artifacts/${ZIP_NAME}" dist/
-
-          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+          cp crates/fvalnum-ffi/include/fvalnum.h release-artifacts/
+          cp fixtures/parity.json fixtures/parity-sdk.json release-artifacts/
+          cp LICENSE release-artifacts/LICENSE-FPL.txt
+          cd release-artifacts
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
 
       - name: Write release notes
         env:
@@ -125,22 +160,36 @@ jobs:
 
           cat "$NOTES"
 
-      - name: Create GitHub Release and upload asset
+      - name: Create the GitHub release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
-          name: Release ${{ github.ref_name }}
+          name: FvalNum Core ${{ github.ref_name }}
           body_path: release-notes.md
           # Appends GitHub's list of merged pull requests
           # and first-time contributors below our notes.
           generate_release_notes: true
           draft: false
           prerelease: false
-          files: release-artifacts/${{ steps.package_artifact.outputs.zip_name }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          files: release-artifacts/*
 
-      - name: Publish package to npm
-        run: npm publish
+  crates:
+    name: Publish to crates.io
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust stable
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+      - name: Publish fvalnum-data, then fvalnum-core
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN_VALINUM }}
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo "::notice::CARGO_REGISTRY_TOKEN is not set: crates are not published."
+            exit 0
+          fi
+          cargo publish -p fvalnum-data
+          cargo publish -p fvalnum-core

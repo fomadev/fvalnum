@@ -1,6 +1,6 @@
-# Contributing to ValiNum
+# Contributing to FvalNum
 
-First of all, thank you for considering contributing to **ValiNum**! By contributing, you help make phone number validation more reliable for everyone across Africa.
+First of all, thank you for considering contributing to **FvalNum**! By contributing, you help make phone number validation more reliable for everyone across Africa.
 
 ---
 
@@ -33,10 +33,10 @@ By contributing to this repository, you agree that:
 Forks are authorized **ONLY** for the purpose of submitting a Pull Request to the official FomaDev repository.
 
 1. **Fork** the repository to your own account.
-2. **Clone** the project locally: `git clone https://github.com/fomadev/valinum.git`
+2. **Clone** the project locally: `git clone https://github.com/fomadev/fvalnum.git`
 3. **Create a branch** for your feature: `git checkout -b feature/amazing-feature`
 4. **Commit your changes**: `git commit -m 'feat: add support for new operator'`
-5. **Run tests**: Ensure that `npm test` passes.
+5. **Run tests**: Ensure that `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo fmt --all --check` pass.
 6. **Push to the branch**: `git push origin feature/amazing-feature`
 7. **Open a Pull Request** against the `main` branch of the official FomaDev repository.
 
@@ -44,36 +44,41 @@ Forks are authorized **ONLY** for the purpose of submitting a Pull Request to th
 
 ## Development Setup
 
-1. **Install dependencies**:
+You need [Rust](https://rustup.rs) 1.82 or later.
+
+1. **Run the tests** (unit tests and the 11,241 parity cases):
 
 ```bash
-   npm install
+   cargo test --workspace
 ```
 
-2. **Build the project**:
+2. **Lint and format**:
 
 ```bash
-   npm run build
+   cargo clippy --workspace --all-targets -- -D warnings
+   cargo fmt --all --check
 ```
 
-3. **Run tests**:
+3. **Build the C library and the WebAssembly module**:
 
 ```bash
-   npm test
+   cargo build --release -p fvalnum-ffi
+   rustup target add wasm32-unknown-unknown
+   cargo build --profile wasm --target wasm32-unknown-unknown -p fvalnum-wasm
 ```
 
 ---
 
 ## Coding Standards
 
-- Use **TypeScript** for any logic changes.
-- Add or update **tests** for every change (`tests/`).
-- Run `npm run build` and **commit the `dist/` folder**: CDNs serve it straight from GitHub, and the CI fails if it does not match the sources.
+- Write the logic in **Rust**, in `crates/fvalnum-core`; numbering plans go in `crates/fvalnum-data`. `fvalnum-core` stays `no_std` and free of dependencies.
+- Add or update **tests** for every change. The expected results in `fixtures/parity.json` are the contract shared with every SDK: a change that alters one of them is a breaking change.
 - Add your change to **`CHANGELOG.md`**.
-- Keep the `ValidationResult` interface consistent to avoid breaking changes for existing users.
+- Keep the JSON result (`valid`, `country`, `operator`, `number`, `lineType`, `error`) and the C ABI in `fvalnum.h` stable, to avoid breaking the SDKs.
 - A new country must not change the result for numbers that are already recognized: add it to a new group in `DETECTION_TIERS`.
+- Changes to an SDK go to its own repository in [github.com/fvalnum](https://github.com/fvalnum), under the MIT License.
 
-Adding a country step by step is explained in [The ValiNum Course, Chapter 17.2](DOCUMENTATION.md#172-adding-a-country), and how the code is organized in [Chapter 14](DOCUMENTATION.md#chapter-14-how-valinum-works-inside).
+Adding a country step by step is explained in [The FvalNum Course, Chapter 17.2](DOCUMENTATION.md#172-adding-a-country), and how the code is organized in [Chapter 14](DOCUMENTATION.md#chapter-14-how-fvalnum-works-inside).
 
 ---
 

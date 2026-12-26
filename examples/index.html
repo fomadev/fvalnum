@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ValiNum Demo (v2.3.0)</title>
+    <title>FvalNum Demo</title>
     <link rel="icon" type="image/png" href="../assets/icon.png">
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; padding: 50px 16px; background: #f4f7f6; margin: 0; }
@@ -37,7 +37,7 @@
 
 <div class="card">
     <img src="../assets/icon.png" alt="" width="64" height="64" style="display:block;margin:0 auto 0.75rem;border-radius:14px">
-    <h1>ValiNum</h1>
+    <h1>FvalNum</h1>
     <p>26 pays d'Afrique — détection automatique du pays et de l'opérateur</p>
 
     <div class="mode-selector">
@@ -66,7 +66,7 @@
     </div>
 </div>
 
-<script src="../dist/valinum.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fvalnum@1.0.0/dist/fvalnum.umd.js"></script>
 
 <script>
     const $ = (id) => document.getElementById(id);
@@ -80,11 +80,12 @@
         INVALID_PREFIX: 'Préfixe opérateur inconnu',
         TOO_SHORT: 'Numéro trop court',
         TOO_LONG: 'Numéro trop long',
+        INVALID_LENGTH: 'Longueur invalide',
     };
 
     let strict = false;
 
-    for (const country of ValiNum.getSupportedCountries()) {
+    for (const country of FvalNum.getSupportedCountries()) {
         select.add(new Option(`${country.name} (+${country.dialCode})`, country.iso2));
     }
 
@@ -112,7 +113,7 @@
             return;
         }
 
-        const res = ValiNum.validate(input.value, {
+        const res = FvalNum.validate(input.value, {
             strict,
             country: select.value || undefined,
         });
