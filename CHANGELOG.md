@@ -1,19 +1,52 @@
 # Changelog
 
-All notable changes to ValiNum are documented in this file.
+All notable changes to FvalNum Core (named ValiNum up to 2.3.0) are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 
 - **MAJOR** (`X.0.0`): incompatible API changes
-- **MINOR** (`2.X.0`): new features that stay backward compatible (new countries, new options)
-- **PATCH** (`2.1.X`): backward compatible bug fixes and operator data corrections
+- **MINOR** (`3.X.0`): new features that stay backward compatible (new countries, new options)
+- **PATCH** (`3.0.X`): backward compatible bug fixes and operator data corrections
 
-## [Unreleased]
+## [3.0.0] - 2026-12-26
 
-### Documentation
+ValiNum becomes **FvalNum**, and its engine is rewritten in Rust. For every input and every option, the result is the one of ValiNum 2.3.0: the 11,241 cases of `fixtures/parity.json`, generated from 2.3.0, all pass.
 
-- README, DOCUMENTATION and CONTRIBUTING realigned on 2.3.0: new examples for the 2.3.0 countries, version examples updated, and Chapter 8.3 now explains which national numbers of the new countries are read as Côte d'Ivoire, DR Congo or Burkina Faso numbers, and how `defaultCountry` fixes it.
+### Changed
+
+- **Renamed** ValiNum to FvalNum, and the repository `fomadev/valinum` to `fomadev/fvalnum`.
+- **The engine is written in Rust**, in a Cargo workspace:
+  - `fvalnum-data`: the numbering plans of the 26 countries and the detection tiers;
+  - `fvalnum-core`: normalization, detection, validation, formatting and the JSON of the contract, `no_std` + `alloc`, without dependencies;
+  - `fvalnum-ffi`: libfvalnum, a C library (`fvalnum_validate`, `fvalnum_validate_country`, `fvalnum_get_supported_countries`, `fvalnum_version`, `fvalnum_string_free`) with its header `fvalnum.h`;
+  - `fvalnum-wasm`: `fvalnum.wasm`, about 80 KB, without imports.
+- **Languages are served by SDKs**, each in its own MIT repository under [github.com/fvalnum](https://github.com/fvalnum): `fvalnum` (JavaScript) and `fvalnum-ts` (TypeScript) on npm, `fvalnum/fvalnum` (PHP) on Packagist. They start at 1.0.0.
+- Releases ship `fvalnum.wasm`, libfvalnum for Linux (x86_64, aarch64), macOS (x86_64, Apple silicon) and Windows (x86_64), `fvalnum.h`, the fixtures and `SHA256SUMS`.
+
+### Removed
+
+- The TypeScript sources and the `valinum` npm package from this repository: use `fvalnum` or `fvalnum-ts`. The `dist/` files are no longer committed; the CDN files are those of the `fvalnum` package.
+- The exports of the internal steps (`normalize`, `parse`, `validateBasic`, `formatE164`, `formatGroups`, `formatInternational`, `formatNational`). `validate()` and `result.number` give the same information.
+
+### Added
+
+- `fixtures/parity.json` (11,241 cases) and `fixtures/parity-sdk.json` (1,132 cases), the test set shared by the core and every SDK, and `tools/fixtures/generate.mjs`, which builds them from the ValiNum 2.3.0 sources.
+- Errors that are not invalid numbers are JSON faults with a `kind`: `UNSUPPORTED_COUNTRY`, `INVALID_OPTIONS` or `INVALID_INPUT`.
+
+### Migrating from ValiNum 2.x
+
+```diff
+- npm install valinum
++ npm install fvalnum        # or fvalnum-ts for TypeScript
+```
+
+```diff
+- import { validate } from "valinum";
++ import { validate } from "fvalnum";
+```
+
+The functions, options, results and error codes do not change. In a `<script>` tag, load `fvalnum@1.0.0/dist/fvalnum.umd.js` and use the global `FvalNum` instead of `ValiNum`.
 
 ## [2.3.0] - 2026-11-20
 

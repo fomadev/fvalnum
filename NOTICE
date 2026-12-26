@@ -1,0 +1,15 @@
+FvalNum Core
+Copyright (c) 2026 Fordima Inc. All rights reserved.
+
+FvalNum Core (this repository: the crates fvalnum-data, fvalnum-core,
+fvalnum-ffi and fvalnum-wasm, their numbering tables, the test fixtures and
+every compiled form of them, such as fvalnum.wasm and libfvalnum) is licensed
+under the Fordima Public License (FPL) v1.0. See LICENSE.
+
+FvalNum Core was named ValiNum up to version 2.3.0.
+
+The official SDKs (https://github.com/fvalnum) are licensed under the MIT
+License. They contain no part of FvalNum Core: they download and load it, and
+the FPL applies to the core they load.
+
+The FvalNum name, logo and icon (assets/) identify the FvalNum project.

@@ -1,0 +1,19 @@
+[package]
+name = "fvalnum-core"
+description = "Validation, operator detection and formatting of phone numbers of 26 African countries."
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+fvalnum-data.workspace = true
+
+[lints]
+workspace = true

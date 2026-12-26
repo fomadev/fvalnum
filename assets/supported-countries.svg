@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d">
-<title id="t">ValiNum supported countries</title>
-<desc id="d">Map of Africa highlighting the 26 countries supported by ValiNum 2.3.0.</desc>
+<title id="t">FvalNum supported countries</title>
+<desc id="d">Map of Africa highlighting the 26 countries supported by FvalNum.</desc>
 <defs>
   <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="99" y1="311" x2="570" y2="618">
     <stop offset="0" stop-color="#f59e0b"/>

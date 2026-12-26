@@ -1,0 +1,24 @@
+[package]
+name = "fvalnum-ffi"
+description = "C ABI of FvalNum Core (libfvalnum), used by the PHP SDK and other native bindings."
+readme = "../../README.md"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+name = "fvalnum"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+fvalnum-core.workspace = true
+
+[lints]
+workspace = true

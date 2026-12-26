@@ -1,0 +1,23 @@
+[package]
+name = "fvalnum-wasm"
+description = "WebAssembly build of FvalNum Core, used by the JavaScript and TypeScript SDKs."
+readme = "../../README.md"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fvalnum-core.workspace = true
+
+[lints]
+workspace = true

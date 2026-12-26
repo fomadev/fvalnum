@@ -1,19 +1,19 @@
 <p align="center">
-  <img src="assets/icon.png" alt="ValiNum icon" width="96">
+  <img src="assets/icon.png" alt="FvalNum icon" width="96">
 </p>
 
-# The ValiNum Course
+# The FvalNum Course
 
-**Version 2.3.0** · From zero to expert, one chapter at a time.
+**Version 3.0.0** · From zero to expert, one chapter at a time.
 
-This document is a complete course. You can read it from top to bottom like a book: every chapter builds on the previous one, and no prior knowledge of phone numbers or of ValiNum is needed. If you already know the basics, use the table of contents to jump straight to what you need.
+This document is a complete course. You can read it from top to bottom like a book: every chapter builds on the previous one, and no prior knowledge of phone numbers or of FvalNum is needed. If you already know the basics, use the table of contents to jump straight to what you need.
 
 ## Table of contents
 
 - [Chapter 0. Introduction](#chapter-0-introduction)
 - [Chapter 1. Phone numbers explained](#chapter-1-phone-numbers-explained)
-- [Chapter 2. What ValiNum does for you](#chapter-2-what-valinum-does-for-you)
-- [Chapter 3. Installing ValiNum](#chapter-3-installing-valinum)
+- [Chapter 2. What FvalNum does for you](#chapter-2-what-fvalnum-does-for-you)
+- [Chapter 3. Installing FvalNum](#chapter-3-installing-fvalnum)
 - [Chapter 4. Your first validation](#chapter-4-your-first-validation)
 - [Chapter 5. Understanding the result](#chapter-5-understanding-the-result)
 - [Chapter 6. What users can type](#chapter-6-what-users-can-type)
@@ -23,8 +23,8 @@ This document is a complete course. You can read it from top to bottom like a bo
 - [Chapter 10. One validator per country](#chapter-10-one-validator-per-country)
 - [Chapter 11. The 26 supported countries](#chapter-11-the-26-supported-countries)
 - [Chapter 12. Practical recipes](#chapter-12-practical-recipes)
-- [Chapter 13. The building blocks (advanced)](#chapter-13-the-building-blocks-advanced)
-- [Chapter 14. How ValiNum works inside](#chapter-14-how-valinum-works-inside)
+- [Chapter 13. Using the engine directly (advanced)](#chapter-13-using-the-engine-directly-advanced)
+- [Chapter 14. How FvalNum works inside](#chapter-14-how-fvalnum-works-inside)
 - [Chapter 15. TypeScript reference](#chapter-15-typescript-reference)
 - [Chapter 16. Frequently asked questions](#chapter-16-frequently-asked-questions)
 - [Chapter 17. Contributing and versions](#chapter-17-contributing-and-versions)
@@ -35,11 +35,11 @@ This document is a complete course. You can read it from top to bottom like a bo
 
 ## Chapter 0. Introduction
 
-### What is ValiNum?
+### What is FvalNum?
 
-ValiNum is a small JavaScript library that **checks and understands phone numbers** from 26 African countries.
+FvalNum is a small JavaScript library that **checks and understands phone numbers** from 26 African countries.
 
-You give it what a person typed in a form, for example `082 470 80 27`. ValiNum tells you:
+You give it what a person typed in a form, for example `082 470 80 27`. FvalNum tells you:
 
 - whether the number is **valid**;
 - which **country** it belongs to (here: Democratic Republic of the Congo);
@@ -47,15 +47,15 @@ You give it what a person typed in a form, for example `082 470 80 27`. ValiNum 
 - whether it is a **mobile** or a **fixed** line;
 - how to **write it properly** in three standard formats.
 
-You don't write any of these rules yourself. You don't need to know that `82` means Vodacom, or that Senegal numbers have 9 digits: ValiNum knows.
+You don't write any of these rules yourself. You don't need to know that `82` means Vodacom, or that Senegal numbers have 9 digits: FvalNum knows.
 
 ### Who is this course for?
 
 Everyone:
 
 - **Complete beginners** who have never used a JavaScript library. Chapters 0 to 7 explain everything step by step.
-- **Developers** who want to integrate ValiNum into a website, an app or a server. Chapters 8 to 12 are for you.
-- **Advanced users and contributors** who want to know how ValiNum works inside or add a country. Chapters 13 to 17 go into the details.
+- **Developers** who want to integrate FvalNum into a website, an app or a server. Chapters 8 to 12 are for you.
+- **Advanced users and contributors** who want to know how FvalNum works inside or add a country. Chapters 13 to 17 go into the details.
 
 ### How to read this course
 
@@ -66,17 +66,17 @@ Everyone:
 ### What you will be able to do at the end
 
 - Explain what a country code, a national number and an operator prefix are.
-- Install ValiNum and validate a number in less than a minute.
+- Install FvalNum and validate a number in less than a minute.
 - Read every field of a validation result and show clear error messages to your users.
 - Choose the right options for your situation (one country, several countries, the whole continent).
 - Build a phone field that validates as the user types, and store numbers correctly in a database.
-- Understand the code of ValiNum well enough to contribute to it.
+- Understand the code of FvalNum well enough to contribute to it.
 
 ---
 
 ## Chapter 1. Phone numbers explained
 
-Before using ValiNum, you need a few words of vocabulary. This chapter takes about five minutes and makes the rest of the course easy.
+Before using FvalNum, you need a few words of vocabulary. This chapter takes about five minutes and makes the rest of the course easy.
 
 ### 1.1 Anatomy of a phone number
 
@@ -115,14 +115,14 @@ This `0` is called the **trunk prefix**. It is **never** written after the count
 
 Not every country has a trunk prefix. In Senegal, Cameroon or Côte d'Ivoire, the national number is written as it is: `77 123 45 67` in Senegal is the same as `+221 77 123 45 67`. Careful: in Congo-Brazzaville and Côte d'Ivoire, the leading `0` you see (`06 123 4567`, `07 07 12 34 56`) is **part of the number itself**, not a trunk prefix, so it stays after the country code: `+242 06 123 4567`.
 
-You don't need to remember which country does what: ValiNum handles it. You only need to understand that these differences exist.
+You don't need to remember which country does what: FvalNum handles it. You only need to understand that these differences exist.
 
 ### 1.4 Mobile and fixed lines
 
 - A **mobile** number belongs to a SIM card (a phone you carry).
 - A **fixed** number (landline) belongs to a phone installed in a building.
 
-Each country reserves different prefixes for each kind. ValiNum tells you which one a number is.
+Each country reserves different prefixes for each kind. FvalNum tells you which one a number is.
 
 ### 1.5 The E.164 format
 
@@ -147,7 +147,7 @@ It is a `+`, the country code and the national number, nothing else. Every numbe
 
 ---
 
-## Chapter 2. What ValiNum does for you
+## Chapter 2. What FvalNum does for you
 
 ### 2.1 The problem
 
@@ -170,23 +170,23 @@ All of them are correct, and all of them are **the same number**. Without a libr
 
 ### 2.2 The solution
 
-With ValiNum, one function call handles all ten cases:
+With FvalNum, one function call handles all ten cases:
 
 ```js
 validate("082-470-80-27").number.e164; // "+243824708027"
 validate("00243 824 708 027").number.e164; // "+243824708027"
 ```
 
-Every form gives the same answer. Your code stays short and the rules stay up to date inside ValiNum.
+Every form gives the same answer. Your code stays short and the rules stay up to date inside FvalNum.
 
-### 2.3 What ValiNum checks
+### 2.3 What FvalNum checks
 
 - The number contains only digits (after removing spaces and separators).
 - The country code is one of the 26 supported countries.
 - The length is right for that country.
 - The prefix is really allocated to an operator in that country.
 
-### 2.4 What ValiNum does **not** do
+### 2.4 What FvalNum does **not** do
 
 It is important to know the limits of any tool:
 
@@ -196,45 +196,51 @@ It is important to know the limits of any tool:
 
 ---
 
-## Chapter 3. Installing ValiNum
+## Chapter 3. Installing FvalNum
 
-There are two ways to use ValiNum. Pick the one that matches your project.
+FvalNum is made of an engine, **FvalNum Core**, written in Rust, and of one small package per language, called an **SDK**, that you install in your project. Every SDK gives exactly the same results. Pick the one that matches your project.
 
 ### 3.1 With npm (Node.js, React, Vue, Angular, Vite, Next.js…)
 
-If your project has a `package.json` file, install ValiNum with npm:
+If your project has a `package.json` file, install FvalNum with npm:
 
 ```bash
-npm install valinum
+npm install fvalnum
 ```
 
 Then import it in your code. Both module styles work:
 
 ```js
 // Modern JavaScript (ES modules)
-import { validate } from "valinum";
+import { validate } from "fvalnum";
 ```
 
 ```js
 // CommonJS (older Node.js code)
-const { validate } = require("valinum");
+const { validate } = require("fvalnum");
 ```
 
-TypeScript types are included: there is nothing else to install. They work with every `moduleResolution` setting (`node`, `node16`, `nodenext`, `bundler`).
+For TypeScript, install `fvalnum-ts` instead: it has the same functions, with precise types (Chapter 15). Its types work with every `moduleResolution` setting (`node`, `node16`, `nodenext`, `bundler`).
+
+```bash
+npm install fvalnum-ts
+```
+
+Both packages contain the engine (a WebAssembly module) and need no network access and no other package.
 
 ### 3.2 Without installing anything (CDN)
 
-For a simple HTML page, load ValiNum from a CDN, a public server that hosts the library files for you. Add this line to your page:
+For a simple HTML page, load FvalNum from a CDN, a public server that hosts the library files for you. Add this line to your page:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/valinum@2.3.0/dist/valinum.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fvalnum@1.0.0/dist/fvalnum.umd.js"></script>
 ```
 
-This creates a global object called `ValiNum`. You use it like this:
+This creates a global object called `FvalNum`. You use it like this:
 
 ```html
 <script>
-  const result = ValiNum.validate("0824708027");
+  const result = FvalNum.validate("0824708027");
   console.log(result.valid); // true
 </script>
 ```
@@ -243,32 +249,61 @@ If you prefer modern ES modules in the browser:
 
 ```html
 <script type="module">
-  import { validate } from "https://cdn.jsdelivr.net/npm/valinum@2.3.0/dist/valinum.mjs";
+  import { validate } from "https://cdn.jsdelivr.net/npm/fvalnum@1.0.0/dist/fvalnum.mjs";
 
   console.log(validate("77 123 45 67").country.name); // "Senegal"
 </script>
 ```
 
-The files are also served straight from the GitHub repository:
-
-```html
-<script src="https://cdn.jsdelivr.net/gh/fomadev/valinum@v2.3.0/dist/valinum.min.js"></script>
-```
-
 ### 3.3 Which file should I use?
 
-The `dist/` folder contains the ready-to-use files:
+The `dist/` folder of the `fvalnum` package contains the ready-to-use files:
 
 | File | Format | When to use it |
 | --- | --- | --- |
-| `valinum.min.js` | UMD, minified | `<script>` tag in a web page (smallest file) |
-| `valinum.js` | UMD, readable | Same, when you want to read or debug the code |
-| `valinum.mjs` | ES module | `import` in modern browsers, Deno, bundlers |
-| `valinum.cjs` | CommonJS | `require()` in Node.js |
+| `fvalnum.umd.js` | UMD | `<script>` tag in a web page, global `FvalNum` |
+| `fvalnum.mjs` | ES module | `import` in modern browsers, Deno, bundlers |
+| `fvalnum.cjs` | CommonJS | `require()` in Node.js |
+| `fvalnum.wasm` | WebAssembly | the engine alone, for your own loader |
 
 With npm you never choose: the right file is picked automatically.
 
-> **Tip:** in production, always write an exact version in CDN links (`@2.3.0`). A link without a version, or pointing to a branch such as `@main`, can change at any moment.
+> **Tip:** in production, always write an exact version in CDN links (`@1.0.0`). A link without a version can change at any moment.
+
+### 3.4 With PHP
+
+The PHP SDK needs PHP 8.2 or later with the `ffi` extension enabled (`ffi.enable=true`):
+
+```bash
+composer require fvalnum/fvalnum
+vendor/bin/fvalnum-fetch-core
+```
+
+The second command downloads the engine for your system (Linux, macOS or Windows). Then:
+
+```php
+use FvalNum\FvalNum;
+
+$result = FvalNum::validate('0824708027');
+echo $result->operator->name; // Vodacom
+```
+
+The examples of this course are written in JavaScript; the PHP SDK has the same functions, as static methods of `FvalNum`, and returns objects with the same fields. Its README lists the differences.
+
+### 3.5 With Rust
+
+```bash
+cargo add fvalnum-core
+```
+
+```rust
+use fvalnum_core::{validate, Options};
+
+let result = validate("0824708027", &Options::default()).unwrap();
+assert_eq!(result.operator.unwrap().name, "Vodacom");
+```
+
+Chapter 13 shows the Rust API and the other ways to call the engine.
 
 ---
 
@@ -281,10 +316,10 @@ Let's write a real program, step by step.
 Open a terminal and type:
 
 ```bash
-mkdir my-first-valinum
-cd my-first-valinum
+mkdir my-first-fvalnum
+cd my-first-fvalnum
 npm init -y
-npm install valinum
+npm install fvalnum
 ```
 
 ### 4.2 Write the program
@@ -292,7 +327,7 @@ npm install valinum
 Create a file named `index.mjs` (the `.mjs` extension lets you use `import`) with this content:
 
 ```js
-import { validate } from "valinum";
+import { validate } from "fvalnum";
 
 const result = validate("082 470 80 27");
 
@@ -319,7 +354,7 @@ Line: mobile
 E.164: +243824708027
 ```
 
-Congratulations: you have validated your first phone number! In five lines, ValiNum cleaned the input, found the country and the operator, and produced the standard format.
+Congratulations: you have validated your first phone number! In five lines, FvalNum cleaned the input, found the country and the operator, and produced the standard format.
 
 ### 4.4 Try other numbers
 
@@ -417,7 +452,7 @@ returns:
 
 ### 5.5 The golden rule: check `valid` first
 
-When a number is invalid, `country` only tells you **which country ValiNum tried**, not that the number belongs to it. In some cases `number` is even partly filled, to help you show what was understood. Never trust these fields when `valid` is `false`.
+When a number is invalid, `country` only tells you **which country FvalNum tried**, not that the number belongs to it. In some cases `number` is even partly filled, to help you show what was understood. Never trust these fields when `valid` is `false`.
 
 So always start with `valid`:
 
@@ -440,7 +475,7 @@ Our program from Chapter 4 now works with any input.
 
 ## Chapter 6. What users can type
 
-ValiNum is tolerant: it accepts the many ways people write numbers.
+FvalNum is tolerant: it accepts the many ways people write numbers.
 
 ### 6.1 Accepted forms
 
@@ -479,7 +514,7 @@ validate("abc").error; // "INVALID_CHARACTERS"
 
 An empty field, or a field with only spaces, gives `EMPTY_INPUT`.
 
-> **Note:** ValiNum expects text. Calling `validate(824708027)` with a number instead of a string throws a `TypeError`. Values from HTML inputs are always strings, so this only happens if you convert them yourself.
+> **Note:** FvalNum expects text. Calling `validate(824708027)` with a number instead of a string throws a `TypeError`. Values from HTML inputs are always strings, so this only happens if you convert them yourself.
 
 ---
 
@@ -545,9 +580,9 @@ Two programming mistakes are reported by throwing an exception instead of return
 
 ## Chapter 8. Automatic country detection
 
-This is ValiNum's smartest feature: you don't have to say which country a number comes from.
+This is FvalNum's smartest feature: you don't have to say which country a number comes from.
 
-### 8.1 How ValiNum finds the country
+### 8.1 How FvalNum finds the country
 
 `validate()` follows four steps, in this order:
 
@@ -557,7 +592,7 @@ This is ValiNum's smartest feature: you don't have to say which country a number
    `validate("0824708027")` → DR Congo.
 3. **A country code without `+`**: if the digits start with a supported country code **and** have exactly the right length for that country, that country is used.
    `validate("237671234567")` → Cameroon.
-4. **A national number of another country**: ValiNum tries the other countries. If **exactly one** country accepts the number, that country wins.
+4. **A national number of another country**: FvalNum tries the other countries. If **exactly one** country accepts the number, that country wins.
    `validate("77 123 45 67")` → Senegal.
 
 ```js
@@ -572,7 +607,7 @@ validate("+254 712 345 678").country.iso2; // "KE"
 
 Some national numbers are valid in more than one country. For example `222 123 456` is a fixed line in Cameroon **and** in Congo-Brazzaville, and `70 12 34 56` is valid in Togo, Burkina Faso **and** the Central African Republic.
 
-In that case ValiNum **never guesses**, because a wrong guess is worse than no answer. The number is reported invalid (with the default country's error) until you give a hint:
+In that case FvalNum **never guesses**, because a wrong guess is worse than no answer. The number is reported invalid (with the default country's error) until you give a hint:
 
 ```js
 validate("70123456").valid; // false: three countries match
@@ -582,7 +617,7 @@ validate("+226 70 12 34 56").country.iso2; // "BF"
 
 ### 8.3 Older countries keep their numbers
 
-ValiNum added countries over time: five in version 2.1.0, ten more in 2.2.0 and eleven more in 2.3.0. To make sure an update never changes the meaning of a number your app already accepted, step 4 tries the **older countries first**:
+FvalNum added countries over time: five in version 2.1.0, ten more in 2.2.0 and eleven more in 2.3.0. To make sure an update never changes the meaning of a number your app already accepted, step 4 tries the **older countries first**:
 
 - `077 123 4567` stays a Côte d'Ivoire number, even though it is also a valid number in Zambia, Zimbabwe, Kenya, Uganda, Rwanda and Tanzania.
 - `062 123 456` stays a Congo-Brazzaville number, even though it is also valid in Gabon.
@@ -595,7 +630,7 @@ The countries added in 2.3.0 are tried last, so many of their national numbers a
 | `0712 345 678`, `0772 123 456`, `0754 123 456` | Kenya, Uganda, Tanzania (also Rwanda, Zimbabwe) | Côte d'Ivoire | 10 digits starting with `07`, `05` or `01` are Côte d'Ivoire mobiles |
 | `84 123 4567`, `0991 23 45 67`, `081 123 4567` | Mozambique, Malawi, Namibia | DR Congo | Same length and prefix as a DRC number |
 | `68 12 34 56` | Burundi | Burkina Faso | Valid Telecel Faso number |
-| `71 123 456`, `79 12 34 56` | Botswana, Burundi | not recognized | Several 2.2.0 countries match (Togo, Burkina Faso…), so ValiNum refuses to guess |
+| `71 123 456`, `79 12 34 56` | Botswana, Burundi | not recognized | Several 2.2.0 countries match (Togo, Burkina Faso…), so FvalNum refuses to guess |
 
 If your users are in one of these countries, set `defaultCountry` (or `country`), or ask for the international format:
 
@@ -700,7 +735,7 @@ Country codes are the two-letter codes of Chapter 11: `"CD"`, `"CG"`, `"CM"`, `"
 
 ## Chapter 10. One validator per country
 
-Besides `validate()`, ValiNum offers one function per country. Each one checks the number against that country only:
+Besides `validate()`, FvalNum offers one function per country. Each one checks the number against that country only:
 
 | Function | Country |
 | --- | --- |
@@ -732,7 +767,7 @@ Besides `validate()`, ValiNum offers one function per country. Each one checks t
 | `validateZimbabwe` | Zimbabwe |
 
 ```js
-import { validateSenegal } from "valinum";
+import { validateSenegal } from "fvalnum";
 
 validateSenegal("77 123 45 67").valid; // true
 validateSenegal("+237671234567").error; // "INVALID_COUNTRY_CODE"
@@ -745,7 +780,7 @@ validateSenegal("+237671234567").error; // "INVALID_COUNTRY_CODE"
 `getSupportedCountries()` returns the list of all supported countries, useful for building a country selector:
 
 ```js
-import { getSupportedCountries } from "valinum";
+import { getSupportedCountries } from "fvalnum";
 
 getSupportedCountries()[0];
 // { iso2: "CD", dialCode: "243", name: "Democratic Republic of the Congo" }
@@ -757,9 +792,9 @@ getSupportedCountries().length; // 26
 
 ## Chapter 11. The 26 supported countries
 
-![Map of Africa showing the 26 countries supported by ValiNum](assets/supported-countries.svg)
+![Map of Africa showing the 26 countries supported by FvalNum](assets/supported-countries.svg)
 
-This chapter is a reference: for each country, the number format and every operator prefix ValiNum recognizes. Prefixes are the first digits of the **national** number. A dash means a range: `650`–`654` is `650`, `651`, `652`, `653` and `654`.
+This chapter is a reference: for each country, the number format and every operator prefix FvalNum recognizes. Prefixes are the first digits of the **national** number. A dash means a range: `650`–`654` is `650`, `651`, `652`, `653` and `654`.
 
 ### Angola (`AO`, `+244`)
 
@@ -1000,7 +1035,7 @@ A complete HTML page you can copy, save as `index.html` and open in a browser:
 <head>
   <meta charset="UTF-8">
   <title>Phone field</title>
-  <script src="https://cdn.jsdelivr.net/npm/valinum@2.3.0/dist/valinum.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fvalnum@1.0.0/dist/fvalnum.umd.js"></script>
 </head>
 <body>
   <label for="phone">Phone number</label>
@@ -1021,7 +1056,7 @@ A complete HTML page you can copy, save as `index.html` and open in a browser:
     const info = document.getElementById("info");
 
     input.addEventListener("input", () => {
-      const result = ValiNum.validate(input.value);
+      const result = FvalNum.validate(input.value);
 
       if (result.valid) {
         info.textContent =
@@ -1070,7 +1105,7 @@ validate(user.phone).number.national; // "082 470 8027"
 Never trust the browser alone: a user can bypass JavaScript. Validate again on your server (Node.js):
 
 ```js
-import { validate } from "valinum";
+import { validate } from "fvalnum";
 
 export function checkPhone(input) {
   if (typeof input !== "string") {
@@ -1090,7 +1125,7 @@ The `typeof` check protects you from the `TypeError` of Chapter 7 when the reque
 ### 12.4 Build a country selector
 
 ```js
-import { getSupportedCountries, validate } from "valinum";
+import { getSupportedCountries, validate } from "fvalnum";
 
 const select = document.getElementById("country");
 
@@ -1143,7 +1178,7 @@ for (const raw of rawNumbers) {
 
 ### 12.7 Old numbers that are now too short
 
-Some countries lengthened their numbers. ValiNum follows the current plans, so old numbers are rejected with `TOO_SHORT`:
+Some countries lengthened their numbers. FvalNum follows the current plans, so old numbers are rejected with `TOO_SHORT`:
 
 | Country | Old | Current | Since |
 | --- | --- | --- | --- |
@@ -1156,57 +1191,69 @@ If your database contains old numbers, ask users to update them; don't try to co
 
 ---
 
-## Chapter 13. The building blocks (advanced)
+## Chapter 13. Using the engine directly (advanced)
 
-`validate()` is built from smaller functions that ValiNum also exports. Most people never need them, but they are useful for special cases.
+Most people use an SDK (Chapter 3). This chapter is for those who call FvalNum Core themselves: from Rust, from another language through its C library, or with their own WebAssembly loader.
 
-### 13.1 `normalize(input, accept00Prefix = true)`
+> ValiNum 2.x also exported its internal steps (`normalize`, `parse`, `validateBasic` and the `format…` functions). FvalNum does not: `validate()` and `result.number` give the same information for every country.
 
-Cleans the syntax: trims the input, removes spaces, hyphens, dots and parentheses, and turns a leading `00` into `+`. It does **not** check anything else.
+### 13.1 Rust
 
-```js
-normalize("00243 824-708.027");
-// { value: "+243824708027", international: true }
+The crate `fvalnum-core` is `no_std` (it only needs `alloc`) and has no dependency other than `fvalnum-data`, which holds the numbering plans.
+
+```rust
+use fvalnum_core::{validate, validate_country, supported_countries, Options, LineType};
+
+let options = Options { default_country: Some("SN".into()), ..Options::default() };
+let result = validate("77 123 45 67", &options)?;
+
+assert!(result.valid);
+assert_eq!(result.line_type, Some(LineType::Mobile));
+assert_eq!(result.number.unwrap().international, "+221 77 123 45 67");
+
+validate_country("0824708027", "cd", &Options::default())?; // any case
+supported_countries().count(); // 26
 ```
 
-### 13.2 `parse(normalized, dialCode)`
+`validate` and `validate_country` return `Err(UnsupportedCountry)` for a country code FvalNum does not know; an invalid number is an `Ok` result whose `error` says why. The module `fvalnum_core::json` reads options and writes results in the JSON of the contract.
 
-Splits a normalized number into the country code and the national number, for a given country code.
+### 13.2 The C library (libfvalnum)
 
-```js
-parse("+243824708027", "243");
-// { international: true, countryCode: "243", nationalNumber: "824708027" }
+The crate `fvalnum-ffi` builds libfvalnum (`.so`, `.dylib`, `.dll`, and a static library). Its header is `fvalnum.h`:
+
+```c
+char *fvalnum_validate(const char *input, const char *options_json);
+char *fvalnum_validate_country(const char *input, const char *iso2, const char *options_json);
+char *fvalnum_get_supported_countries(void);
+const char *fvalnum_version(void);
+void fvalnum_string_free(char *ptr);
 ```
 
-### 13.3 `validateBasic(nationalNumber, expectedLength)`
+Every argument is a UTF-8 string ending with a NUL byte; `options_json` may be `NULL`. Every function returns JSON: a result, the list of countries, or a fault such as `{"fault":{"kind":"UNSUPPORTED_COUNTRY","message":"Unsupported country: FR"}}` (the kinds are `UNSUPPORTED_COUNTRY`, `INVALID_OPTIONS` and `INVALID_INPUT`). Release every returned string with `fvalnum_string_free`, and only those; `fvalnum_version` returns a static string.
 
-Checks that a national number contains only digits and has the expected length.
+### 13.3 The WebAssembly module
 
-```js
-validateBasic("82470802", 9);
-// { valid: false, error: "TOO_SHORT" }
-```
+`fvalnum.wasm` has no imports. It exports its `memory` and:
 
-### 13.4 Formatters
+| Export | Role |
+| --- | --- |
+| `fvalnum_alloc(len) → ptr` and `fvalnum_dealloc(ptr, len)` | memory for the arguments |
+| `fvalnum_validate(in, inLen, opt, optLen) → len` | `validate` |
+| `fvalnum_validate_country(in, inLen, iso, isoLen, opt, optLen) → len` | `validateCountry` |
+| `fvalnum_supported_countries() → len` | the list of countries |
+| `fvalnum_output_ptr() → ptr` | where the JSON answer of the last call starts |
 
-```js
-formatE164("243", "824708027"); // "+243824708027"
-formatGroups("771234567", [2, 3, 2, 2]); // "77 123 45 67"
-formatInternational("243", "824708027"); // "+243 824 708 027"
-formatNational("824708027"); // "082 470 8027"
-```
-
-`formatE164` and `formatGroups` work for any country. `formatInternational` and `formatNational` use the DR Congo layout (groups of 3, and a `0` in front); they are kept for compatibility. For other countries, use `result.number`, which is already formatted the right way.
+Write each argument as UTF-8 into memory from `fvalnum_alloc`, call the function, read `len` bytes at `fvalnum_output_ptr()`, then release the arguments. An options length of 0 means no options.
 
 ---
 
-## Chapter 14. How ValiNum works inside
+## Chapter 14. How FvalNum works inside
 
 This chapter explains the code, for curious readers and future contributors.
 
 ### 14.1 The validation pipeline
 
-Every country goes through the same steps, in `src/core/engine.ts`:
+Every country goes through the same steps, in `crates/fvalnum-core/src/engine.rs`:
 
 ```txt
 "00243 824-708.027"
@@ -1230,23 +1277,24 @@ If a step fails, the pipeline stops and returns the matching error code.
 
 ### 14.2 A country is just a description
 
-Each file in `src/countries/` **describes** a numbering plan; it contains no validation logic. Here is Senegal, slightly shortened:
+Each file in `crates/fvalnum-data/src/countries/` **describes** a numbering plan; it contains no validation logic. Here is Senegal, slightly shortened:
 
-```ts
-export const SENEGAL: CountryDefinition = {
-  info: { iso2: "SN", dialCode: "221", name: "Senegal" },
-
-  nationalLength: 9, // national numbers have 9 digits
-  trunkPrefix: null, // no national 0
-
-  ranges: [
-    ...ranges("Orange", "mobile", ["71", "77", "78"]),
-    ...ranges("Yas", "mobile", ["76"]),
-    ...ranges("Orange", "fixed", ["338", "339"]),
-  ],
-
-  formatNational: (national) => formatGroups(national, [2, 3, 2, 2]),
-  formatInternational: (national) => `+221 ${formatGroups(national, [2, 3, 2, 2])}`,
+```rust
+pub const SN: Country = Country {
+    info: CountryInfo { iso2: "SN", dial_code: "221", name: "Senegal" },
+    national_length: 9, // national numbers have 9 digits
+    trunk_prefix: None, // no national 0
+    format: Format {
+        national_prefix: "",
+        national_groups: &[2, 3, 2, 2],
+        international_groups: &[2, 3, 2, 2],
+    },
+    ranges: &[
+        Range::mobile("77", "Orange"),
+        Range::mobile("76", "Yas"),
+        Range::fixed("338", "Orange"),
+        // …
+    ],
 };
 ```
 
@@ -1254,7 +1302,7 @@ The engine reads this description and applies the pipeline. Adding a country the
 
 ### 14.3 Finding the operator: the longest prefix wins
 
-Ranges can overlap. In Cameroon, `65` is split between MTN (`650`–`654`) and Orange (`655`–`659`). ValiNum picks the **most specific** (longest) prefix that matches the number:
+Ranges can overlap. In Cameroon, `65` is split between MTN (`650`–`654`) and Orange (`655`–`659`). FvalNum picks the **most specific** (longest) prefix that matches the number:
 
 ```txt
 655123456 → candidates: none for "65", Orange for "655" → Orange
@@ -1262,40 +1310,42 @@ Ranges can overlap. In Cameroon, `65` is split between MTN (`650`–`654`) and O
 
 The same rule splits Botswana's `74`: Mascom by default, but Orange for `743`, `744`, `748` and BTC for `749`.
 
-For complex fixed-line plans (Equatorial Guinea, Burkina Faso), a range can also carry a full **pattern** (a regular expression) that the whole number must match.
+For complex fixed-line plans (Equatorial Guinea, Burkina Faso), a range can also carry a full **pattern** that the whole number must match.
 
 ### 14.4 Detection across countries
 
-`src/validate.ts` implements the four detection steps of Chapter 8 on top of the engine. Countries are grouped by the release that added them (`DETECTION_TIERS` in `src/countries/index.ts`); step 4 tries the older group first, and stops without guessing as soon as a group has more than one match.
+`validate()` in `crates/fvalnum-core/src/lib.rs` implements the four detection steps of Chapter 8 on top of the engine. Countries are grouped by the release that added them (`DETECTION_TIERS` in `crates/fvalnum-data/src/countries/mod.rs`); step 4 tries the older group first, and stops without guessing as soon as a group has more than one match.
 
 ### 14.5 Project structure
 
 ```txt
-src/
-├── core/
-│   ├── engine.ts       the validation pipeline (Chapter 14.1)
-│   ├── normalize.ts    cleaning (Chapter 13.1)
-│   ├── parser.ts       splitting country code / national number
-│   ├── validator.ts    digits and length checks
-│   └── formatter.ts    output formats
-├── countries/
-│   ├── index.ts        list of countries and detection tiers
-│   └── *.ts            one numbering plan per country (26 files)
-├── validate.ts         automatic country detection
-├── types.ts            TypeScript types (Chapter 15)
-└── index.ts            everything the library exports
-tests/                  automated tests (Vitest)
-dist/                   built files (Chapter 3.3)
+crates/
+├── fvalnum-data/       numbering plans
+│   └── src/countries/  one plan per country (26 files) and DETECTION_TIERS
+├── fvalnum-core/       the engine
+│   ├── src/normalize.rs   cleaning of the input
+│   ├── src/engine.rs      the validation pipeline (Chapter 14.1)
+│   ├── src/lib.rs         public API and country detection
+│   ├── src/json.rs        the JSON of the contract
+│   └── tests/parity.rs    the parity test
+├── fvalnum-ffi/        libfvalnum and fvalnum.h (Chapter 13.2)
+└── fvalnum-wasm/       fvalnum.wasm (Chapter 13.3)
+fixtures/               parity.json: 11,241 inputs and their expected results
+tools/fixtures/         the generator of the fixtures
 ```
+
+### 14.6 One engine, the same answer everywhere
+
+The SDKs contain no rule: they pass the input and the options to the engine as JSON and read its JSON answer. `fixtures/parity.json` was generated from ValiNum 2.3.0, the last TypeScript version; the Rust engine and every SDK are tested against it, so a number gets the same result in every language and in every version since 2.3.0.
 
 ---
 
 ## Chapter 15. TypeScript reference
 
-ValiNum is written in TypeScript and ships its types. Every type below can be imported:
+The `fvalnum-ts` package ships precise types. Every type below can be imported:
 
 ```ts
-import type { ValidationResult, ValidationOptions, CountryCode } from "valinum";
+import type { ValidationResult, ValidateOptions, CountryCode } from "fvalnum-ts";
 ```
 
 The types resolve with every `moduleResolution` setting in your `tsconfig.json`: `node`, `node16`, `nodenext` and `bundler`, in both ES module and CommonJS files.
@@ -1303,10 +1353,12 @@ The types resolve with every `moduleResolution` setting in your `tsconfig.json`:
 ### 15.1 Functions
 
 ```ts
-validate(input: string, options?: ValidationOptions): ValidationResult;
-validateDRC(input: string, options?: ValidationOptions): ValidationResult;
+validate(input: string, options?: ValidateOptions): ValidationResult;
+validateCountry(input: string, country: CountryCode, options?: CountryOptions): ValidationResult;
+validateDRC(input: string, options?: CountryOptions): ValidationResult;
 // …one function per country, same signature (Chapter 10)
-getSupportedCountries(): CountryInfo[];
+getSupportedCountries(): readonly Country[];
+init(): Promise<void>; // optional: compiles the engine ahead of the first call
 ```
 
 ### 15.2 Types
@@ -1322,49 +1374,44 @@ type CountryCode =
 
 type LineType = "mobile" | "fixed";
 
-interface CountryInfo {
-  iso2: string; // "CD"
-  dialCode: string; // "243"
-  name: string; // "Democratic Republic of the Congo"
+interface Country {
+  readonly iso2: string; // "CD"
+  readonly dialCode: string; // "243"
+  readonly name: string; // "Democratic Republic of the Congo"
 }
 
-interface OperatorInfo {
-  name: string; // "Vodacom"
-  prefix: string; // "82"
+interface Operator {
+  readonly name: string; // "Vodacom"
+  readonly prefix: string; // "82"
 }
 
 interface NumberInfo {
-  national: string; // "082 470 8027"
-  international: string; // "+243 824 708 027"
-  e164: string; // "+243824708027"
+  readonly national: string; // "082 470 8027"
+  readonly international: string; // "+243 824 708 027"
+  readonly e164: string; // "+243824708027"
 }
 
-type ValidationError =
+type ErrorCode =
   | "EMPTY_INPUT"
   | "INVALID_CHARACTERS"
   | "INVALID_COUNTRY_CODE"
   | "INVALID_LENGTH"
   | "INVALID_PREFIX"
   | "TOO_SHORT"
-  | "TOO_LONG"
-  | null;
+  | "TOO_LONG";
 
-interface ValidationOptions {
+interface ValidateOptions {
   accept00Prefix?: boolean; // default true
   strict?: boolean; // default false
   country?: CountryCode;
   defaultCountry?: CountryCode; // default "CD"
-  countries?: CountryCode[];
+  countries?: readonly CountryCode[];
 }
 
-interface ValidationResult {
-  valid: boolean;
-  country: CountryInfo | null;
-  operator: OperatorInfo | null;
-  number: NumberInfo | null;
-  lineType?: LineType | null;
-  error: ValidationError;
-}
+// A union: checking `valid` tells TypeScript which fields are set.
+type ValidationResult = ValidResult | InvalidResult;
+// ValidResult:   valid: true,  operator, number and lineType set, error: null
+// InvalidResult: valid: false, error: ErrorCode
 ```
 
 ---
@@ -1372,28 +1419,31 @@ interface ValidationResult {
 ## Chapter 16. Frequently asked questions
 
 **A number I know is real is rejected. Why?**
-Check, in this order: is it written in the current format (Chapter 12.7)? Is it valid in several countries, so ValiNum refuses to guess (Chapter 8.2)? Is its prefix in the list of Chapter 11? If a real, current number is still rejected, the operator may have received a new range: please open an issue with the prefix.
+Check, in this order: is it written in the current format (Chapter 12.7)? Is it valid in several countries, so FvalNum refuses to guess (Chapter 8.2)? Is its prefix in the list of Chapter 11? If a real, current number is still rejected, the operator may have received a new range: please open an issue with the prefix.
 
 **`validate()` says DR Congo for a number from another country.**
-When a number is invalid, `country` only shows the country ValiNum tried (the default country). Check `valid` first (Chapter 5.5).
+When a number is invalid, `country` only shows the country FvalNum tried (the default country). Check `valid` first (Chapter 5.5).
 
 **My users are all in one country. Do I need to do anything?**
 Set `defaultCountry` to that country. If you also want to reject other countries, use `country` instead.
 
 **Does a valid number mean the phone is switched on?**
-No. ValiNum checks the shape and the prefix, not the line itself. Send a code by SMS to confirm a number (Chapter 2.4).
+No. FvalNum checks the shape and the prefix, not the line itself. Send a code by SMS to confirm a number (Chapter 2.4).
 
 **The operator shown is wrong.**
 The user may have moved their number to another operator (number portability). The prefix shows the operator the number was originally given to.
 
-**Can I use ValiNum with React, Vue, Angular or Svelte?**
+**Can I use FvalNum with React, Vue, Angular or Svelte?**
 Yes. Install it with npm and call `validate()` in your component, for example in the change handler of your input.
 
-**Does ValiNum work without internet?**
-Yes. Installed with npm, it contains all the data and makes no network request.
+**Does FvalNum work without internet?**
+Yes. Installed with npm or Composer, it contains all the data and makes no network request (the PHP SDK downloads its engine once, at install time).
 
 **How big is it?**
-The minified file `valinum.min.js` weighs about 11 KB and has no dependencies.
+The engine, `fvalnum.wasm`, weighs about 80 KB (about 30 KB compressed by a web server), and the packages have no dependencies.
+
+**I used ValiNum 2.x. What changes?**
+Install `fvalnum` (or `fvalnum-ts`) instead of `valinum`: the functions, options and results are the same, and so is the answer for every number. The global of the script tag is now `FvalNum`, and the internal steps of Chapter 13 are no longer exported. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -1401,42 +1451,43 @@ The minified file `valinum.min.js` weighs about 11 KB and has no dependencies.
 
 ### 17.1 Working on the code
 
+You need [Rust](https://rustup.rs) 1.82 or later.
+
 ```bash
-git clone https://github.com/fomadev/valinum.git
-cd valinum
-npm install
-npm test        # run the automated tests
-npm run build   # rebuild the files in dist/
+git clone https://github.com/fomadev/fvalnum.git
+cd fvalnum
+cargo test --workspace   # unit tests and the 11,241 parity cases
+cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --all --check
 ```
 
-The `dist/` folder is committed to the repository, because CDNs serve it straight from GitHub. After changing the code, run `npm run build` and commit `dist/` too; the CI fails if you forget.
+The SDKs live in their own repositories ([github.com/fvalnum](https://github.com/fvalnum)) and change only when the contract changes.
 
 ### 17.2 Adding a country
 
-1. Create `src/countries/<country>.ts` with a `CountryDefinition` (Chapter 14.2) and a `validate<Country>()` function.
-2. Add the country code to `CountryCode` in `src/types.ts`.
-3. Register the country in `COUNTRIES` in `src/countries/index.ts`, and add it to a **new** group at the end of `DETECTION_TIERS`, so existing numbers keep their meaning (Chapter 8.3).
-4. Export the validator from `src/index.ts`.
-5. Write tests in `tests/`, update the documentation and `CHANGELOG.md`.
-6. Run `npm test` and `npm run build`, then open a pull request.
+1. Create `crates/fvalnum-data/src/countries/<country>.rs` with a `Country` (Chapter 14.2).
+2. Register it in `COUNTRIES` in `crates/fvalnum-data/src/countries/mod.rs`, and add it to a **new** group at the end of `DETECTION_TIERS`, so existing numbers keep their meaning (Chapter 8.3).
+3. Add cases for it to the fixtures: the existing cases must keep their expected results.
+4. Update the documentation and `CHANGELOG.md`, then open a pull request.
+5. Once the core is released, each SDK adds the country code to its types and its validator (`validate<Country>`).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules of contribution.
 
 ### 17.3 Versions (SemVer)
 
-ValiNum follows [Semantic Versioning](https://semver.org). A version number has three parts, `MAJOR.MINOR.PATCH`:
+FvalNum follows [Semantic Versioning](https://semver.org). A version number has three parts, `MAJOR.MINOR.PATCH`:
 
 | Change | Example | Meaning for you |
 | --- | --- | --- |
-| **PATCH** (`2.3.0` → `2.3.1`) | A corrected prefix, a bug fix | Update without worry |
-| **MINOR** (`2.3.0` → `2.4.0`) | A new country, a new option | Update without worry; you get new features |
-| **MAJOR** (`2.3.0` → `3.0.0`) | A change that can break existing code | Read the changelog before updating |
+| **PATCH** (`3.0.0` → `3.0.1`) | A corrected prefix, a bug fix | Update without worry |
+| **MINOR** (`3.0.0` → `3.1.0`) | A new country, a new option | Update without worry; you get new features |
+| **MAJOR** (`3.0.0` → `4.0.0`) | A change that can break existing code | Read the changelog before updating |
 
-Every change is listed in [CHANGELOG.md](CHANGELOG.md).
+Every change is listed in [CHANGELOG.md](CHANGELOG.md). The core and each SDK have their own version: the SDKs started at 1.0.0 with the core 3.0.0.
 
 ### 17.4 Releases
 
-A release is published by pushing a tag such as `v2.3.0`. GitHub Actions then runs the tests, builds the files, creates the GitHub release with notes taken from the changelog, and publishes the package to npm. The tag must match the version in `package.json`.
+A release of the core is published by pushing a tag such as `v3.0.0`, which must match the version in `Cargo.toml`. GitHub Actions then runs the tests on every platform, builds `fvalnum.wasm` and libfvalnum for Linux, macOS and Windows, and creates the GitHub release with these files, the fixtures, `SHA256SUMS` and notes taken from the changelog. The SDKs then point their `core.json` at the new version.
 
 ---
 
@@ -1448,13 +1499,13 @@ A release is published by pushing a tag such as `v2.3.0`. GitHub Actions then ru
 - `validate()` cleans the input, finds the country and the operator, and returns three formats.
 - Always check **`valid`** before using the other fields.
 - Store **`number.e164`**, display `national` or `international`.
-- Use **`defaultCountry`**, **`country`** or **`countries`** to tell ValiNum where your users are.
-- ValiNum never guesses between countries, and an update never changes the meaning of a number it already accepted.
+- Use **`defaultCountry`**, **`country`** or **`countries`** to tell FvalNum where your users are.
+- FvalNum never guesses between countries, and an update never changes the meaning of a number it already accepted.
 
 ### Cheat sheet
 
 ```js
-import { validate, getSupportedCountries } from "valinum";
+import { validate, getSupportedCountries } from "fvalnum";
 
 const r = validate("082 470 80 27");
 
@@ -1481,12 +1532,13 @@ getSupportedCountries(); // the 26 countries
 
 | Term | Definition |
 | --- | --- |
-| **CDN** | Content Delivery Network: a public server that hosts files such as `valinum.min.js` so web pages can load them |
+| **CDN** | Content Delivery Network: a public server that hosts files such as `fvalnum.umd.js` so web pages can load them |
+| **Core** | FvalNum Core, the engine written in Rust that every SDK calls |
 | **Country code** | Digits identifying a country in international calls (`243`), also called dial code |
 | **E.164** | International standard for writing a number: `+`, country code, national number, no spaces |
 | **Fixed line** | A landline phone installed in a building |
 | **International prefix** | `+` or `00`, written before a country code |
-| **ISO 3166-1 alpha-2** | The two-letter country codes used by ValiNum (`CD`, `SN`…) |
+| **ISO 3166-1 alpha-2** | The two-letter country codes used by FvalNum (`CD`, `SN`…) |
 | **Mobile** | A number belonging to a SIM card |
 | **National number** | The number without the country code (`824708027`) |
 | **npm** | The package manager for JavaScript, used to install libraries |
@@ -1494,12 +1546,14 @@ getSupportedCountries(); // the 26 countries
 | **Operator** | The telecom company that provides the line (Vodacom, MTN, Orange…) |
 | **Operator prefix** | The first digits of a national number, identifying the operator |
 | **Portability** | Keeping your number when changing operators |
+| **SDK** | Software Development Kit: the package of FvalNum for one language (JavaScript, TypeScript, PHP) |
 | **SemVer** | Semantic Versioning, the `MAJOR.MINOR.PATCH` version scheme |
 | **Trunk prefix** | A digit (usually `0`) dialled before national numbers in some countries |
 | **UMD / ES module / CommonJS** | Three ways of packaging JavaScript code, for `<script>` tags, `import` and `require` |
+| **WebAssembly** | A compact binary format that browsers and Node.js run; the JavaScript SDKs ship the engine in it |
 
 ---
 
 ## License
 
-ValiNum is distributed under the Fordima Public License (FPL) v1.0. See the [LICENSE](LICENSE) file.
+FvalNum is distributed under the Fordima Public License (FPL) v1.0. See the [LICENSE](LICENSE) file.
