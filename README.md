@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="ValiNum logo" width="440">
+  <img src="assets/logo.png" alt="FvalNum logo" width="440">
 </p>
 
 # ValiNum

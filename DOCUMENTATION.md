@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" alt="ValiNum icon" width="96">
+  <img src="assets/icon.png" alt="FvalNum icon" width="96">
 </p>
 
 # The ValiNum Course
