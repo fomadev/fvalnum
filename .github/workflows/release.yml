@@ -36,7 +36,7 @@ jobs:
         run: |
           mkdir -p out
           cp "target/${{ matrix.target }}/release/${{ matrix.file }}" "out/${{ matrix.asset }}"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
           path: out/${{ matrix.asset }}
@@ -54,7 +54,7 @@ jobs:
       - run: |
           mkdir -p out
           cp target/wasm32-unknown-unknown/wasm/fvalnum_wasm.wasm out/fvalnum.wasm
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: fvalnum.wasm
           path: out/fvalnum.wasm
